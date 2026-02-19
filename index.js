@@ -66975,7 +66975,7 @@ var src_default = shellac;
 // src/index.ts
 var import_undici3 = __toESM(require_undici3());
 var import_process = require("process");
-var import_node_path = __toESM(require("node:path"));
+var path2 = __toESM(require("node:path"));
 try {
   const apiToken = getInput("apiToken", { required: true });
   const accountId = getInput("accountId", { required: true });
@@ -67004,7 +67004,7 @@ try {
   };
   const createPagesDeployment = async () => {
     const cloudfareDepoyWord = parseInt(wranglerVersion) >= 4 ? "deploy" : "publish";
-    await src_default.in(import_node_path.default.join(process.cwd(), workingDirectory))`
+    await src_default.in(path2.join(process.cwd(), workingDirectory))`
     $ export CLOUDFLARE_API_TOKEN="${apiToken}"
     if ${accountId} {
       $ export CLOUDFLARE_ACCOUNT_ID="${accountId}"
@@ -67110,9 +67110,9 @@ try {
         octokit
       });
     }
-  })();
+  })().catch((thrown) => setFailed(thrown instanceof Error ? thrown.message : String(thrown)));
 } catch (thrown) {
-  setFailed(thrown.message);
+  setFailed(thrown instanceof Error ? thrown.message : String(thrown));
 }
 /*! Bundled license information:
 

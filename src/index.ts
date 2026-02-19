@@ -4,7 +4,7 @@ import { context, getOctokit } from "@actions/github";
 import shellac from "shellac";
 import { fetch } from "undici";
 import { env } from "process";
-import path from "node:path";
+import * as path from "node:path";
 
 type Octokit = ReturnType<typeof getOctokit>;
 
@@ -174,7 +174,7 @@ try {
 				octokit,
 			});
 		}
-	})();
-} catch (thrown) {
-	setFailed(thrown.message);
+	})().catch((thrown: Error | unknown) => setFailed(thrown instanceof Error ? thrown.message : String(thrown)));
+} catch (thrown: Error | unknown) {
+	setFailed(thrown instanceof Error ? thrown.message : String(thrown));
 }
